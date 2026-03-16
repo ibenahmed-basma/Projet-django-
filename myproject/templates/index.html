@@ -1,0 +1,176 @@
+ {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Index - OnePage Bootstrap Template</title>
+
+    <link href="{% static 'assets/img/favicon.png' %}" rel="icon">
+    <link href="{% static 'assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&family=Poppins&family=Raleway&display=swap"
+        rel="stylesheet">
+
+    <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+    <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
+    <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+    <link href="{% static 'assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+    <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+</head>
+
+<body class="index-page">
+
+    <header id="header" class="header d-flex align-items-center sticky-top">
+        <div class="container-fluid container-xl position-relative d-flex align-items-center">
+            <a href="/" class="logo d-flex align-items-center me-auto">
+                <h1 class="sitename">OnePage</h1>
+            </a>
+            
+            <nav id="navmenu" class="navmenu">
+                <ul>
+                    <li><a href="#hero" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+            </nav>
+
+            <div class="d-flex align-items-center ms-3">
+                {% if user.is_authenticated %}
+                    <span class="me-3" style="font-weight: bold; color: #2487ce;">Hi, {{user.username}}</span>
+                    <a class="btn-getstarted" href="logout">Logout</a>
+                {% else %}
+                    <a class="btn-getstarted me-2" href="login">Login</a>
+                    <a class="btn-getstarted" href="register" style="background: #2487ce;">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+
+        <section id="hero" class="hero section">
+            <div class="container text-center">
+                <h1>One Page Bootstrap Website Template</h1>
+                <p>We are a team of talented designers making websites with Bootstrap</p>
+            </div>
+        </section>
+
+        <section id="features" class="section">
+            <div class="container section-title">
+                <h2>Features</h2>
+                <p>Toutes les features enregistrées dans la base de données :</p>
+            </div>
+            <div class="container">
+                <div class="row">
+                    {% for feature in features %}
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="feature-box p-4 shadow-sm" style="border: 1px solid #eee; border-radius: 10px;">
+                            <h5 style="color: #2487ce;">{{ feature.name }}</h5>
+                            <p>{{ feature.details }}</p>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12 text-center">
+                        <p>Aucune feature disponible pour le moment.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+        
+        <section id="about" class="about section">
+            <div class="container section-title">
+                <h2>About Us</h2>
+                <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+            </div>
+            <div class="container">
+                <div class="row gy-4">
+                    <div class="col-lg-6 content">
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <img src="{% static 'assets/img/about.jpg' %}" class="img-fluid" alt="">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services section light-background">
+            <div class="container section-title">
+                <h2>Services</h2>
+                <p>Nos services :</p>
+            </div>
+            <div class="container">
+                <div class="row gy-4">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="service-item item-cyan position-relative">
+                            <div class="icon"><i class="bi bi-activity"></i></div>
+                            <h3>Nesciunt Mete</h3>
+                            <p>Provident nihil minus qui consequatur non omnis maiores.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="service-item item-orange position-relative">
+                            <div class="icon"><i class="bi bi-broadcast"></i></div>
+                            <h3>Eosle Commodi</h3>
+                            <p>Ut autem aut autem non a. Sint sit facilis nam iusto sint.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="portfolio section">
+            <div class="container section-title">
+                <h2>Portfolio</h2>
+            </div>
+            <div class="container">
+                <p>Portfolio placeholder...</p>
+            </div>
+        </section>
+
+        <section id="team" class="team section light-background">
+            <div class="container section-title">
+                <h2>Team</h2>
+            </div>
+            <div class="container">
+                <p>Team placeholder...</p>
+            </div>
+        </section>
+
+        <section id="contact" class="contact section">
+            <div class="container section-title">
+                <h2>Contact</h2>
+            </div>
+            <div class="container">
+                <p>Contact placeholder...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="footer" class="footer light-background">
+        <div class="container text-center mt-4">
+            <p>© OnePage - All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
+    <script src="{% static 'assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+    <script src="{% static 'assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+
+    <script src="{% static 'assets/js/main.js' %}"></script>
+
+</body>
+</html>
